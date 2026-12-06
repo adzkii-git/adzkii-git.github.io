@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Starter Credits for Claude Code &amp; OpenCode: 2-Minute AgentRouter Setup</title>
+<meta name="description" content="Free Starter Credits for Claude Code &amp; OpenCode: 2-Minute AgentRouter Setup">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 2rem 1.25rem 4rem; max-width: 46rem;
+  background: #12141a; color: #e6e8ee;
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 2rem 0 .75rem;
+  color: #f5f7fb; font-weight: 650; }
+h1 { font-size: 1.85rem; margin-top: 0; }
+h2 { font-size: 1.4rem; border-bottom: 1px solid #262b36; padding-bottom: .3rem; }
+h3 { font-size: 1.15rem; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1rem; }
+a { color: #7cc4ff; text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+code { background: #1b1f29; border: 1px solid #262b36; border-radius: 4px;
+  padding: .1rem .3rem; font-size: .9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { background: #171b24; border: 1px solid #262b36; border-radius: 8px;
+  padding: .9rem 1rem; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: .875rem;
+  line-height: 1.5; }
+blockquote { border-left: 3px solid #3a4356; margin-left: 0; padding: .1rem 1rem;
+  color: #b9c0cf; }
+table { border-collapse: collapse; width: 100%; display: block;
+  overflow-x: auto; font-size: .92rem; }
+th, td { border: 1px solid #2b3140; padding: .45rem .6rem; text-align: left;
+  vertical-align: top; }
+th { background: #1b1f29; }
+hr { border: 0; border-top: 1px solid #262b36; margin: 2rem 0; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: .25rem 0; }
+.nav { font-size: .9rem; margin-bottom: 1.75rem; color: #9aa4b6; }
+.nav a { color: #9aa4b6; }
+.title { margin-bottom: .4rem; }
+.tags { margin: 0 0 2rem; color: #9aa4b6; font-size: .85rem; }
+.tags span { display: inline-block; border: 1px solid #2b3140;
+  border-radius: 999px; padding: .05rem .55rem; margin-right: .35rem; }
+footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #262b36;
+  color: #9aa4b6; font-size: .9rem; }
+footer h2 { font-size: 1rem; border: 0; padding: 0; color: #c9d0dd; }
+footer ul { padding-left: 1.1rem; }
+@media (max-width: 480px) {
+  body { padding: 1.25rem .9rem 3rem; font-size: 15px; }
+  h1 { font-size: 1.5rem; }
+  pre { padding: .7rem .75rem; }
+}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="../index.html">&larr; All guides</a></nav>
+<h1 class="title">Free Starter Credits for Claude Code &amp; OpenCode: 2-Minute AgentRouter Setup</h1>
+<p class="tags"><span>ai</span><span>programming</span><span>opensource</span><span>tutorial</span></p>
+<p>AgentRouter is a unified LLM gateway: one API key, one balance, and both OpenAI-compatible (<code>/v1/chat/completions</code>, <code>/v1/responses</code>) and Anthropic-compatible (<code>/v1/messages</code>) endpoints. The same account drops straight into Claude Code, OpenCode, Codex, Cline - any agent client that sends one of the supported User-Agents (see Step 4) - with no provider juggling and no per-provider billing.</p>
+<p>New accounts include a starter credit balance, and a daily check-in keeps adding credit, so you can wire up your agent stack and test real workloads before paying anything.</p>
+<h3>Quickstart</h3>
+<p>Three steps to a working setup - an account, two configs, one curl. The numbered walkthrough and the full error table follow below.</p>
+<p><strong>1. Create the account and generate a key.</strong> Email only, no card needed at registration; new accounts include a starter balance and the daily check-in keeps adding credit. Generate the key under Console -&gt; <strong>API Keys</strong> (<code>sk-...</code>, shown once): <a href="https://agentrouter.org/register?aff=U1iX">https://agentrouter.org/register?aff=U1iX</a></p>
+<pre><code class="language-bash">export AGENTROUTER_API_KEY=&quot;sk-xxxxxxxxxxxxxxxx&quot;</code></pre>
+<p><strong>2. Paste a client config.</strong> OpenCode (<code>~/.config/opencode/opencode.json</code>, OpenAI-compatible surface - <code>/v1</code> required):</p>
+<pre><code class="language-json">{
+  &quot;provider&quot;: {
+    &quot;agentrouter&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;options&quot;: {
+        &quot;baseURL&quot;: &quot;https://agentrouter.org/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:AGENTROUTER_API_KEY}&quot;
+      },
+      &quot;models&quot;: {
+        &quot;glm-5.3-flash&quot;: { &quot;name&quot;: &quot;GLM-5.3 Flash&quot; },
+        &quot;deepseek-v4.1-flash&quot;: { &quot;name&quot;: &quot;DeepSeek V4.1 Flash&quot; }
+      }
+    }
+  }
+}</code></pre>
+<p>Claude Code (<code>~/.claude/settings.local.json</code>, Anthropic-compatible surface - <strong>no</strong> <code>/v1</code> suffix):</p>
+<pre><code class="language-json">{
+  &quot;env&quot;: {
+    &quot;ANTHROPIC_BASE_URL&quot;: &quot;https://agentrouter.org&quot;,
+    &quot;ANTHROPIC_AUTH_TOKEN&quot;: &quot;sk-xxxxxxxxxxxxxxxx&quot;,
+    &quot;ANTHROPIC_MODEL&quot;: &quot;deepseek-v4.1-flash&quot;
+  }
+}</code></pre>
+<p><code>glm-5.3-flash</code> is the reliable default on the OpenAI surface and <code>deepseek-v4.1-flash</code> on the Anthropic one. <code>glm-5.3-flash-max</code> may be available per account group - check the console model list before pinning it.</p>
+<p><strong>3. Check it in 5 seconds.</strong> Send a known client User-Agent verbatim (plain curl is rejected with <code>401</code>):</p>
+<pre><code class="language-bash">curl -sS https://agentrouter.org/v1/chat/completions \
+  -H &quot;User-Agent: claude-cli/2.0.0 (external, cli)&quot; \
+  -H &quot;Authorization: Bearer $AGENTROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;model&quot;:&quot;glm-5.3-flash&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;ping&quot;}],&quot;max_tokens&quot;:16}&#x27;</code></pre>
+<p>A JSON completion proves the key, the UA gate and the surface; swap the model id for whichever one you pinned.</p>
+<p>Resources: <a href="https://github.com/adzkii-git/agentrouter">repo</a> · <a href="https://gist.github.com/adzkii-git/fd0fef30931adf57c5b4c8a6512c1158">Gist</a> · <a href="https://adzkii-git.github.io/">Pages</a></p>
+<h3>Step 1: Claim Starter Credits &amp; Generate an API Key (AgentRouter)</h3>
+<ol>
+<li>Create the account (email signup, no card needed at registration as of this writing): <a href="https://agentrouter.org/register?aff=U1iX">https://agentrouter.org/register?aff=U1iX</a></li>
+<li>Console -&gt; <strong>API Keys</strong> -&gt; <em>Create API Key</em>. Keys look like <code>sk-...</code> or <code>ar-...</code> and are shown exactly once - copy immediately.</li>
+<li>Export it:</li>
+</ol>
+<pre><code class="language-bash">export AGENTROUTER_API_KEY=&quot;sk-xxxxxxxxxxxxxxxx&quot;</code></pre>
+<h3>Step 2: Claude Code (Anthropic surface - no <code>/v1</code>)</h3>
+<p>Create <code>~/.claude/settings.local.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;env&quot;: {
+    &quot;ANTHROPIC_BASE_URL&quot;: &quot;https://agentrouter.org&quot;,
+    &quot;ANTHROPIC_AUTH_TOKEN&quot;: &quot;sk-xxxxxxxxxxxxxxxx&quot;,
+    &quot;ANTHROPIC_MODEL&quot;: &quot;deepseek-v4.1-flash&quot;
+  }
+}</code></pre>
+<p><strong>The base URL has NO <code>/v1</code> suffix.</strong> The Anthropic-compatible surface lives at the bare domain; appending <code>/v1</code> returns 404. <code>ANTHROPIC_AUTH_TOKEN</code> takes the same key as the OpenAI surface (one key covers both; quota is shared).</p>
+<p><code>ANTHROPIC_MODEL</code> is supply-driven and availability is per-account-group. <code>deepseek-v4.1-flash</code> is the verified default - it is served on both surfaces and is what AgentRouter itself recommends when the Claude/GPT daily budget pools exhaust. If your account group exposes GLM-5.3-Flash, the <code>glm-5.3-flash-max</code> variant is the pick for long coding-agent loops; always cross-check the console&#x27;s model list before pinning.</p>
+<h3>Step 3: OpenCode (OpenAI-compatible surface - with <code>/v1</code>)</h3>
+<p>Add a provider to <code>~/.config/opencode/opencode.json</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;provider&quot;: {
+    &quot;agentrouter&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;name&quot;: &quot;AgentRouter&quot;,
+      &quot;options&quot;: {
+        &quot;baseURL&quot;: &quot;https://agentrouter.org/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:AGENTROUTER_API_KEY}&quot;
+      },
+      &quot;models&quot;: {
+        &quot;deepseek-v4.1-flash&quot;: { &quot;name&quot;: &quot;DeepSeek V4.1 Flash&quot; },
+        // &quot;glm-5.3-flash-max&quot;: { &quot;name&quot;: &quot;GLM-5.3 Flash (max)&quot; } &lt;- add if your account group exposes it
+      }
+    }
+  }
+}</code></pre>
+<p>The OpenAI-compatible surface <strong>requires</strong> the <code>/v1</code> suffix - the two surfaces use mirrored conventions, so do not mix them. List the model IDs your console currently shows under <code>models</code>. Note: the <code>gpt-6.2-*</code> family is Responses-only (<code>/v1/responses</code>) - if your client only speaks <code>/v1/chat/completions</code>, stick to models served there (<code>deepseek-v4.1-flash</code> is verified; <code>glm-5.3-flash-max</code> if your account group exposes it).</p>
+<h3>Step 4: 60-second smoke test</h3>
+<p>AgentRouter gates on the client <code>User-Agent</code> - plain curl&#x27;s default UA is rejected with <code>401 unauthorized client detected</code>, so send a known client UA (the suffix matters; shortened variants are still rejected):</p>
+<pre><code class="language-bash">curl -sS https://agentrouter.org/v1/chat/completions \
+  -H &quot;User-Agent: claude-cli/2.0.0 (external, cli)&quot; \
+  -H &quot;Authorization: Bearer $AGENTROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;model&quot;:&quot;deepseek-v4.1-flash&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;ping&quot;}],&quot;max_tokens&quot;:16}&#x27;</code></pre>
+<p>A JSON completion (or an upstream-availability message) proves the key and the surface are wired correctly.</p>
+<h3>Troubleshooting</h3>
+<table>
+<thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><code>404</code> on <code>/v1/messages</code></td><td>Mixed surfaces</td><td>Anthropic base URL must have <strong>no</strong> <code>/v1</code>; OpenAI base URL must have <code>/v1</code></td></tr>
+<tr><td><code>401</code> <code>unauthorized client detected</code></td><td>Client User-Agent gated</td><td>Send a known client UA verbatim, e.g. <code>-H &quot;User-Agent: claude-cli/2.0.0 (external, cli)&quot;</code> (curl&#x27;s default UA and shortened variants are rejected)</td></tr>
+<tr><td><code>400</code> <code>... does not support /v1/chat/completions ... use /v1/responses</code></td><td>gpt-6.2 family is Responses-only</td><td>Point a Responses-capable client at <code>/v1/responses</code>, or use a chat-completions model like <code>deepseek-v4.1-flash</code></td></tr>
+<tr><td><code>model not found</code> / <code>no available channel</code> / <code>503 无可用渠道</code></td><td>Model ID rotated, supply-limited, or your account group lacks a channel for it</td><td>Re-check the console model list; supply notices also land on the status endpoint</td></tr>
+<tr><td><code>insufficient_user_quota</code></td><td>Credits exhausted or model not covered by your plan</td><td>Check the wallet balance in the console; run the daily check-in</td></tr>
+<tr><td><code>401</code> / other auth errors</td><td>Key missing or invalid</td><td>Re-copy the key from the console; one key covers both surfaces (<code>Authorization: Bearer</code>, or <code>x-api-key</code> on the Anthropic surface)</td></tr>
+<tr><td>Hangs on long reasoning</td><td>Client timeouts too tight</td><td>Raise header/chunk timeouts to 120-180s</td></tr>
+</tbody>
+</table>
+<p>Model supply changes daily; announcements land on <code>https://agentrouter.org/api/status</code>.</p>
+<p>Raw copy-pasteable version of every config in this guide: <a href="https://gist.github.com/adzkii-git/fd0fef30931adf57c5b4c8a6512c1158">https://gist.github.com/adzkii-git/fd0fef30931adf57c5b4c8a6512c1158</a></p>
+<p>&lt;!-- MIRRORS:BEGIN (managed by publish.py --mirrors; do not edit inside) --&gt;</p>
+<h3>Mirrors &amp; copy-paste configs</h3>
+<ul>
+<li><strong>GitHub Gist</strong> — <a href="https://gist.github.com/adzkii-git/fd0fef30931adf57c5b4c8a6512c1158">https://gist.github.com/adzkii-git/fd0fef30931adf57c5b4c8a6512c1158</a></li>
+<li><strong>Dev.to</strong> — <a href="https://dev.to/adzkii/free-starter-credits-for-claude-code-opencode-2-minute-agentrouter-setup-5d9i">https://dev.to/adzkii/free-starter-credits-for-claude-code-opencode-2-minute-agentrouter-setup-5d9i</a></li>
+<li><strong>Telegraph</strong> — <a href="https://telegra.ph/Free-Starter-Credits-for-Claude-Code--OpenCode-2-Minute-AgentRouter-Setup-12-05">https://telegra.ph/Free-Starter-Credits-for-Claude-Code--OpenCode-2-Minute-AgentRouter-Setup-12-05</a></li>
+<li><strong>Repo</strong> — <a href="https://github.com/adzkii-git/agentrouter">https://github.com/adzkii-git/agentrouter</a> (v10.0.0 examples)</li>
+<li><strong>Get started</strong> — <a href="https://agentrouter.org/register?aff=U1iX">https://agentrouter.org/register?aff=U1iX</a></li>
+</ul>
+<p>&lt;!-- MIRRORS:END --&gt;</p>
+
+<footer>
+<h2>Mirrors &amp; copy-paste configs</h2>
+<ul>
+<li><strong>GitHub Gist</strong> — <a href="https://gist.github.com/adzkii-git/fd0fef30931adf57c5b4c8a6512c1158">https://gist.github.com/adzkii-git/fd0fef30931adf57c5b4c8a6512c1158</a></li>
+<li><strong>Dev.to</strong> — <a href="https://dev.to/adzkii/free-starter-credits-for-claude-code-opencode-2-minute-agentrouter-setup-5d9i">https://dev.to/adzkii/free-starter-credits-for-claude-code-opencode-2-minute-agentrouter-setup-5d9i</a></li>
+<li><strong>Telegraph</strong> — <a href="https://telegra.ph/Free-Starter-Credits-for-Claude-Code--OpenCode-2-Minute-AgentRouter-Setup-12-05">https://telegra.ph/Free-Starter-Credits-for-Claude-Code--OpenCode-2-Minute-AgentRouter-Setup-12-05</a></li>
+<li><strong>Repo</strong> — <a href="https://github.com/adzkii-git/agentrouter">https://github.com/adzkii-git/agentrouter</a> (v10.0.0 examples)</li>
+<li><strong>Get started</strong> — <a href="https://agentrouter.org/register?aff=U1iX">https://agentrouter.org/register?aff=U1iX</a></li>
+</ul>
+</footer>
+</body>
+</html>
